@@ -36,17 +36,23 @@ class BulletType {
 
 // 2. Fábrica de Flyweights - BulletTypeFactory
 class BulletTypeFactory {
+  //TODO: Color rojo cada vez que se crea una nueva instancia de un nuevo tipo de bala
   private bulletTypes: Record<string, BulletType> = {};
 
   getBulletType(name: string, damage: number, color: string): BulletType {
     // TODO: Implementar un método para obtener un tipo de bala
+    
     // Si no existe el tipo de bala, crearlo y guardarlo en la lista de tipos de bala
     // Si existe el tipo de bala, devolverlo
-
+    if(!this.bulletTypes[`${name.toLocaleLowerCase()}-${damage}-${color.toLocaleLowerCase()}`]){
+      console.log(`%cCreando tipo de bala: ${`${name.toLocaleLowerCase()}-${damage}-${color.toLocaleLowerCase()}`}`,COLORS.red);
+      
+      this.bulletTypes[`${name.toLocaleLowerCase()}-${damage}-${color.toLocaleLowerCase()}`] 
+      = new BulletType(name,damage,color);
+    }
     // TODO: El key, debería de ser un identificador único para cada tipo de bala
     // name-damage-color
-
-    throw new Error('Method not implemented.');
+    return this.bulletTypes[`${name.toLocaleLowerCase()}-${damage}-${color.toLocaleLowerCase()}`]
   }
 }
 
@@ -117,6 +123,9 @@ function main() {
   shootingSystem.shoot(15, 25, 90, 'Escopeta', 20, 'Rojo');
   shootingSystem.shoot(20, 30, 180, 'Rifle', 15, 'Verde');
   shootingSystem.shoot(10, 20, 45, 'Pistola', 10, 'Gris');
+  shootingSystem.shoot(10, 20, 45, 'Pistola', 12, 'Gris');
+  shootingSystem.shoot(10, 20, 45, 'Pistola', 12, 'Gris');
+  shootingSystem.shoot(10, 20, 45, 'Pistola', 12, 'Gris');
   shootingSystem.shoot(25, 35, 270, 'Escopeta', 20, 'Rojo');
 
   console.log(
